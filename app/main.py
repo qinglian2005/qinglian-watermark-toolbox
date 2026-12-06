@@ -123,7 +123,7 @@ class AboutPage(tk.Frame):
         row.pack(fill="x", padx=12, pady=10)
         tk.Label(row, text="开源声明与许可", bg=theme.CARD, fg=theme.PRIMARY_DARK,
                  font=theme.F_H1).pack(side="left")
-        tk.Label(row, text="图片盲水印基于 MIT 项目 blind_watermark（作者 guofei9987）二次开发",
+        tk.Label(row, text="本软件以 AGPL-3.0 发布 · 图片盲水印基于 MIT 项目 blind_watermark（guofei9987）二次开发",
                  bg=theme.CARD, fg=theme.SUBTEXT, font=theme.F_SMALL).pack(side="left", padx=12)
         ttk.Button(row, text="重新查看声明", command=lambda: self.on_open_notice and self.on_open_notice()) \
             .pack(side="right")

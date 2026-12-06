@@ -17,7 +17,15 @@
 
 ## 界面
 
-左侧四组共 13 个页面，按模块分组。截图见 [`docs/screenshots/`](docs/screenshots/)。
+左侧四组共 13 个页面，按模块分组。
+
+![总览与路径](docs/screenshots/shot_about.png)
+
+| 图片盲水印 · 批量 | PDF 字符水印 · 打码 | PDF 图案水印 · 反查 |
+|---|---|---|
+| ![](docs/screenshots/shot_img_batch.png) | ![](docs/screenshots/shot_char_mark.png) | ![](docs/screenshots/shot_pattern_find.png) |
+
+还有码表管理、截图取证、反查溯源、暴力测试 / 核验、批量核验记录、自检示例等页面，全部截图见 [`docs/screenshots/`](docs/screenshots/)。
 
 ## 快速开始（源码运行）
 

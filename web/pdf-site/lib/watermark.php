@@ -47,8 +47,8 @@ function python_bin(): string
     }
     if (PHP_OS_FAMILY === 'Windows') {
         $cands = [
-            dirname(dirname(__DIR__)) . '\PDF字符水印版\.venv\Scripts\python.exe',
-            'C:\Users\admin\AppData\Local\Programs\Python\Python314\python.exe',
+            dirname(dirname(__DIR__)) . DIRECTORY_SEPARATOR . 'engine' . DIRECTORY_SEPARATOR . '.venv'
+                . DIRECTORY_SEPARATOR . 'Scripts' . DIRECTORY_SEPARATOR . 'python.exe',
             'python',
         ];
     } else {
