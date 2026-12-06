@@ -1,17 +1,34 @@
 NOTICE
 ======
 
-本项目的核心水印嵌入 / 提取算法基于以下上游开源项目，特此致谢并保留
-其许可证与归属声明。本仓库未复制上游源码，而是通过 pip 依赖
-`blind-watermark==0.4.4` 调用其能力。
+青莲 · 水印工具箱（QingLian Watermark Toolbox）
+Copyright (c) 2026 QingLian
 
-Upstream project
-----------------
+一、本项目自身的许可
+--------------------
+本仓库整体以 GNU Affero 通用公共许可证第 3 版（AGPL-3.0）发布，全文见 LICENSE。
+
+你可以在遵守 AGPL-3.0 的前提下自由使用、修改、再分发本软件。如果你分发修改后
+的版本，或把它部署成网络服务供他人使用，需要以同一许可公开对应源码。自用、
+团队内部使用不产生额外义务。
+
+如需要不受 AGPL 约束的闭源商用授权，可联系版权人单独协商（本项目版权人持有
+原创部分全部版权，可作双许可）。
+
+二、上游项目（图片盲水印）
+--------------------------
+图片盲水印功能基于下列上游开源项目的算法能力构建。本仓库未复制其源码，而是
+通过 pip 依赖 `blind-watermark==0.4.4` 调用，属于独立程序使用第三方库。
+
 - Name:    blind_watermark
 - Author:  guofei9987 and contributors
 - Source:  https://github.com/guofei9987/blind_watermark
 - Version: 0.4.4
 - License: MIT
+
+上游 MIT 许可属于宽松许可，明确允许再分发、修改、再许可（sublicense）与销售，
+唯一要求是保留下列版权与许可声明。MIT 与 AGPL-3.0 兼容，因此本项目在完整保留
+该声明的前提下整体采用 AGPL-3.0 是合规的。
 
 The MIT License (MIT)
 ----------------------
