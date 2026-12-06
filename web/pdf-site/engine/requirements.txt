@@ -1,0 +1,5 @@
+pypdf>=6.0,<8.0
+reportlab>=4.0 ; python_version>="3.10"
+reportlab<4.0 ; python_version<"3.10"
+pymupdf>=1.24
+pillow>=10.0

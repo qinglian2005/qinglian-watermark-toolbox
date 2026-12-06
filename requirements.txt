@@ -1,0 +1,11 @@
+# 图片盲水印
+blind-watermark==0.4.4
+opencv-python>=4.8
+numpy>=1.24
+PyWavelets>=1.4
+Pillow>=10.0
+
+# PDF 字符水印 / 图案水印
+pypdf>=4.0
+reportlab>=4.0
+PyMuPDF>=1.23          # 注意：AGPL-3.0，对外分发二进制前请阅读 THIRD-PARTY.md

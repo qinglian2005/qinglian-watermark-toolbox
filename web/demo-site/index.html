@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PDF 资料库 · 演示站</title>
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#library" data-view="library">
+        <span class="brand-mark">PDF</span>
+        <span class="brand-text">
+          <strong>资料库</strong>
+          <small>Document Hub</small>
+        </span>
+      </a>
+
+      <nav class="nav-tabs" id="navTabs">
+        <button class="nav-tab is-active" data-view="library">资料库</button>
+        <button class="nav-tab" data-view="my">我的下载</button>
+        <button class="nav-tab" data-view="feedback">意见反馈</button>
+        <button class="nav-tab admin-only" data-view="admin">管理后台</button>
+      </nav>
+
+      <div class="auth-area" id="authArea"></div>
+    </div>
+  </header>
+
+  <main class="page">
+    <!-- 资料库 -->
+    <section class="view is-active" id="view-library">
+      <div class="hero">
+        <div class="hero-copy">
+          <span class="eyebrow">校园 / 团队共享资料</span>
+          <h1>把有用的 PDF，集中放在一个地方。</h1>
+          <p class="hero-desc">管理员维护账号，成员登录后按需下载。每个账号每周最多下载 <strong>2 个不同</strong>的 PDF，同一文件重复下载不占额度。</p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="heroBrowseBtn">浏览资料</button>
+            <button class="btn btn-ghost" id="heroAuthBtn">登录 / 注册</button>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-label">资料总数</span>
+            <strong class="stat-value" id="statPdfCount">0</strong>
+            <span class="stat-foot">份 PDF</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">本周我的额度</span>
+            <strong class="stat-value" id="statQuota">--</strong>
+            <span class="stat-foot">每周上限 2 个</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">累计下载</span>
+            <strong class="stat-value" id="statDownloadCount">0</strong>
+            <span class="stat-foot">次</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <div>
+          <h2>全部资料</h2>
+          <p class="section-sub" id="librarySummary">共 0 份资料</p>
+        </div>
+        <div class="toolbar">
+          <input class="input search" id="searchInput" type="search" placeholder="搜索标题、简介或分类…" />
+          <select class="input select" id="categoryFilter"></select>
+        </div>
+      </div>
+
+      <div class="hint-bar" id="libraryHint" hidden></div>
+      <div class="pdf-grid" id="pdfGrid"></div>
+    </section>
+
+    <!-- 我的下载 -->
+    <section class="view" id="view-my">
+      <div class="section-head">
+        <div>
+          <h2>我的下载</h2>
+          <p class="section-sub" id="weekRangeText">本周统计周期：--</p>
+        </div>
+        <button class="btn btn-ghost" id="goLibraryBtn">去资料库</button>
+      </div>
+
+      <div class="panel quota-panel">
+        <div class="quota-head">
+          <div>
+            <span class="panel-label">本周下载额度</span>
+            <strong class="quota-number"><span id="quotaUsedNum">0</span> / 2</strong>
+          </div>
+          <p class="quota-tip" id="quotaTip">每周最多下载 2 个不同的 PDF，周一 00:00 重置。</p>
+        </div>
+        <div class="quota-slots" id="quotaSlots"></div>
+        <div class="quota-note">同一份 PDF 在本周内重复下载，不会重复占用额度。</div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>本周下载记录</h3>
+          <span class="tag" id="weekRecordCount">0 条</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>资料</th>
+                <th>分类</th>
+                <th>下载时间</th>
+                <th class="ta-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="downloadTable"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 意见反馈 -->
+    <section class="view" id="view-feedback">
+      <div class="section-head">
+        <div>
+          <h2>意见反馈</h2>
+          <p class="section-sub">遇到文件打不开、内容有误，或者想要新增资料，都可以告诉我们。</p>
+        </div>
+      </div>
+
+      <div class="split">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>提交反馈</h3>
+            <span class="tag tag-soft" id="fbLoginHint">需登录</span>
+          </div>
+          <form class="form" id="feedbackForm">
+            <label class="field">
+              <span class="field-label">相关资料（可选）</span>
+              <select class="input select" id="fbPdfSelect"></select>
+            </label>
+            <div class="field">
+              <span class="field-label">满意度</span>
+              <div class="stars" id="fbStars" data-value="0">
+                <button type="button" class="star" data-star="1">★</button>
+                <button type="button" class="star" data-star="2">★</button>
+                <button type="button" class="star" data-star="3">★</button>
+                <button type="button" class="star" data-star="4">★</button>
+                <button type="button" class="star" data-star="5">★</button>
+                <span class="stars-text" id="fbRatingText">请评分</span>
+              </div>
+            </div>
+            <label class="field">
+              <span class="field-label">反馈内容</span>
+              <textarea class="input textarea" id="fbContent" rows="5" maxlength="200" placeholder="例如：这份资料的第 3 页排版有点乱，建议重新上传…"></textarea>
+              <span class="field-foot"><span id="fbCount">0</span>/200</span>
+            </label>
+            <button class="btn btn-primary btn-block" type="submit">提交反馈</button>
+          </form>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>我的反馈</h3>
+            <span class="tag" id="fbMineCount">0 条</span>
+          </div>
+          <div class="feedback-list" id="fbList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 管理后台 -->
+    <section class="view" id="view-admin">
+      <div class="section-head">
+        <div>
+          <h2>管理后台</h2>
+          <p class="section-sub">管理系统账号、资料与用户反馈。</p>
+        </div>
+        <button class="btn btn-danger-ghost" id="btnResetDemo">重置演示数据</button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>用户管理</h3>
+          <span class="tag" id="adminUserCount">0 人</span>
+        </div>
+
+        <form class="user-add-bar" id="adminUserForm">
+          <label class="field">
+            <span class="field-label">用户名</span>
+            <input class="input" id="addUserName" type="text" maxlength="16" placeholder="3-16 位字母、数字、下划线或中文" />
+          </label>
+          <label class="field">
+            <span class="field-label">密码</span>
+            <input class="input" id="addUserPwd" type="password" maxlength="32" placeholder="至少 6 位" />
+          </label>
+          <label class="field">
+            <span class="field-label">角色</span>
+            <select class="input select" id="addUserRole">
+              <option value="user">普通成员</option>
+              <option value="admin">管理员</option>
+            </select>
+          </label>
+          <button class="btn btn-primary" type="submit">添加用户</button>
+        </form>
+        <p class="form-error" id="addUserError" hidden></p>
+
+        <div class="table-wrap table-scroll">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>用户名</th>
+                <th>角色</th>
+                <th>注册时间</th>
+                <th>本周下载</th>
+                <th class="ta-right">操作</th>
+              </tr>
+            </thead>
+            <tbody id="adminUserTable"></tbody>
+          </table>
+        </div>
+        <p class="form-note">演示账号：管理员 admin / admin123，普通用户 user / user123。当前登录账号与最后一名管理员不可删除。</p>
+      </div>
+
+      <div class="split admin-lower">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>资料管理</h3>
+            <span class="tag" id="adminPdfCount">0 份</span>
+          </div>
+          <div class="table-wrap table-scroll">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>标题</th>
+                  <th>分类</th>
+                  <th>大小</th>
+                  <th>下载</th>
+                  <th class="ta-right">操作</th>
+                </tr>
+              </thead>
+              <tbody id="adminPdfTable"></tbody>
+            </table>
+          </div>
+          <p class="form-note">演示版不提供上传入口，资料为系统预置内容，仅支持删除。</p>
+        </div>
+
+        <div class="panel">
+          <div class="panel-head">
+            <h3>用户反馈</h3>
+            <span class="tag" id="adminFbCount">0 条</span>
+          </div>
+          <div class="feedback-list admin-fb-list" id="adminFeedbackList"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 登录 / 注册弹窗 -->
+  <div class="modal" id="authModal" hidden>
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      <h2 class="modal-title" id="authTitle">欢迎回来</h2>
+      <p class="modal-sub">登录后可下载资料、提交反馈。</p>
+
+      <div class="segmented" id="authTabs">
+        <button class="segmented-btn is-active" type="button" data-auth-tab="login">登录</button>
+        <button class="segmented-btn" type="button" data-auth-tab="register">注册</button>
+      </div>
+
+      <form class="form" id="loginForm">
+        <label class="field">
+          <span class="field-label">用户名</span>
+          <input class="input" id="loginUser" type="text" autocomplete="username" placeholder="请输入用户名" />
+        </label>
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input class="input" id="loginPwd" type="password" autocomplete="current-password" placeholder="请输入密码" />
+        </label>
+        <p class="form-error" id="loginError" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit">登录</button>
+        <p class="form-note center">还没有账号？<button class="link-btn" type="button" data-auth-tab="register">立即注册</button></p>
+        <p class="form-note center demo-hint">管理员演示账号：<strong>admin</strong> / <strong>admin123</strong></p>
+      </form>
+
+      <form class="form" id="registerForm" hidden>
+        <label class="field">
+          <span class="field-label">用户名</span>
+          <input class="input" id="regUser" type="text" autocomplete="username" maxlength="16" placeholder="3-16 位字母、数字或下划线" />
+        </label>
+        <label class="field">
+          <span class="field-label">密码</span>
+          <input class="input" id="regPwd" type="password" autocomplete="new-password" maxlength="32" placeholder="至少 6 位" />
+        </label>
+        <label class="field">
+          <span class="field-label">确认密码</span>
+          <input class="input" id="regPwd2" type="password" autocomplete="new-password" maxlength="32" placeholder="再次输入密码" />
+        </label>
+        <p class="form-error" id="registerError" hidden></p>
+        <button class="btn btn-primary btn-block" type="submit">注册并登录</button>
+        <p class="form-note center">已有账号？<button class="link-btn" type="button" data-auth-tab="login">去登录</button></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

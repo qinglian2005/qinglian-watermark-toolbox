@@ -1,0 +1,36 @@
+# 不提交运行时数据 —— codes.csv 是「谁下载了什么」的身份表
+data/
+output/
+logs/
+*码表*.csv
+*.sqlite
+web/pdfsite_data/
+
+# 构建产物（EXE 请用 Releases 发，不要进 git 历史）
+build/
+dist/
+*.exe
+*.pkg
+*.spec.bak
+
+# 网站运行时与私人配置
+web/**/runtime/
+web/**/config.local.php
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+*.egg-info/
+
+# 归档的旧版本
+_archive/
+
+# 编辑器 / 系统
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
